@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Cazadores de Sustantivos AR</title>
+<style>
+    body {
+        font-family: Arial;
+        text-align: center;
+        background: #f0f8ff;
+    }
+    h1 {
+        color: #2c3e50;
+    }
+    .objeto {
+        font-size: 40px;
+        cursor: pointer;
+        margin: 20px;
+    }
+    .botones button {
+        margin: 5px;
+        padding: 10px;
+        font-size: 16px;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Cazadores de Sustantivos</h1>
+<p>Toca el objeto y elige qué tipo de sustantivo es</p>
+
+<div id="objeto" class="objeto"></div>
+
+<div class="botones">
+    <button onclick="responder('comun')">Común</button>
+    <button onclick="responder('propio')">Propio</button>
+    <button onclick="responder('concreto')">Concreto</button>
+    <button onclick="responder('abstracto')">Abstracto</button>
+</div>
+
+<h2 id="resultado"></h2>
+<h3>Puntos: <span id="puntos">0</span></h3>
+
+<script>
+const objetos = [
+    {emoji: "🐶", tipo: "concreto"},
+    {emoji: "📘", tipo: "concreto"},
+    {emoji: "❤️", tipo: "abstracto"},
+    {emoji: "🏙️ Bogotá", tipo: "propio"},
+    {emoji: "🌳", tipo: "comun"}
+];
+
+let actual = {};
+let puntos = 0;
+
+function nuevoObjeto() {
+    actual = objetos[Math.floor(Math.random() * objetos.length)];
+    document.getElementById("objeto").innerText = actual.emoji;
+    document.getElementById("resultado").innerText = "";
+}
+
+function responder(tipo) {
+    if (tipo === actual.tipo) {
+        puntos++;
+        document.getElementById("resultado").innerText = "✅ ¡Correcto!";
+    } else {
+        document.getElementById("resultado").innerText = "❌ Intenta otra vez";
+    }
+    document.getElementById("puntos").innerText = puntos;
+    setTimeout(nuevoObjeto, 1000);
+}
+
+nuevoObjeto();
+</script>
+
+</body>
+</html>
